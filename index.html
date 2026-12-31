@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fizzy Dragon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a2150">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fizzy Dragon">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #141021; }
+body { font: 16px system-ui, sans-serif; color: #fff; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#shelves { background: none; }
+#front { z-index: 2; }
+#backdrop { position: fixed; inset: 0; background: linear-gradient(#2a2150, #141021); }
+main { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column;
+  padding: calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+header, footer { display: flex; align-items: center; gap: 8px; }
+h1 { flex: 1; margin: 0; font-size: 26px; font-weight: 400; }
+h2 { margin: 0 0 12px; font-size: 20px; }
+p { margin: 8px 0 0; color: #cfc8ea; }
+#message { min-height: 2.6em; line-height: 1.3; }
+#install { padding: 10px 12px; border-radius: 12px; background: #4d37a0; color: #fff; }
+button { font: inherit; color: #fff; border: 0; }
+.b { min-height: 52px; padding: 0 16px; border-radius: 16px; font-weight: 500; background: linear-gradient(#6a4fc4, #4d37a0); touch-action: manipulation; }
+.b:active { filter: brightness(1.3); }
+footer .b { flex: 1; }
+#board { flex: 1; min-height: 0; position: relative; touch-action: none; }
+#board button { position: absolute; background: none; padding: 0; border-radius: 12px; touch-action: none; }
+:focus-visible { outline: 3px solid #ffe27a; outline-offset: 2px; }
+dialog { width: min(340px, 90vw); border: 0; border-radius: 20px; padding: 20px; background: #2a2150; color: #fff; }
+dialog::backdrop { background: #000a; }
+dialog form { display: flex; gap: 8px; margin-top: 16px; }
+dialog form .b { flex: 1; }
+label { display: flex; justify-content: space-between; align-items: center; min-height: 52px; }
+input { width: 26px; height: 26px; accent-color: #b79cff; }
+</style>
+</head>
+<body>
+<div id="backdrop"></div>
+<canvas id="shelves" aria-hidden="true"></canvas>
+<main>
+  <header><h1 id="level"></h1><button class="b" id="open-settings">Settings</button></header>
+  <p id="install" hidden>To install: tap Share, then “Add to Home Screen”. Play from there, because progress made here stays in the browser.</p>
+  <p id="message" role="status"></p>
+  <div id="board"></div>
+  <footer><button class="b" id="undo">Undo</button><button class="b" id="hint">Hint</button><button class="b" id="restart">Restart</button></footer>
+</main>
+<canvas id="front" aria-hidden="true"></canvas>
+<dialog id="settings" aria-labelledby="settings-title">
+  <h2 id="settings-title">Settings</h2>
+  <label>Sound <input type="checkbox" id="sound"></label>
+  <label>Symbols on the colors <input type="checkbox" id="symbols"></label>
+  <form method="dialog"><button class="b">Close</button></form>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Restart this level?</h2>
+  <form method="dialog"><button class="b" value="">Keep playing</button><button class="b" value="yes">Restart</button></form>
+</dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>
